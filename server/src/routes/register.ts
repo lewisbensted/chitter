@@ -7,6 +7,7 @@ import type { ExtendedUserClient } from "../../types/extendedClients.js";
 export const registerHandler =
 	(prismaClient: ExtendedPrismaClient) => async (req: RegisterUserRequest, res: Response, next: NextFunction) => {
 		try {
+			if (req.session.user) return res.status(403).json({ errors: ["Cannot register a new user while logged in."] });
 			const newUser = await (prismaClient.user as unknown as ExtendedUserClient).create({
 				data: req.body,
 			});

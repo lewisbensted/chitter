@@ -26,8 +26,7 @@ describe("Unit tests - Logout handler", () => {
 			logoutHandler(mockReq as unknown as Request, mockRes as unknown as Response, mockNext);
 			expect(destroyMock).toHaveBeenCalled();
 			expect(mockRes.clearCookie).toHaveBeenCalledWith("token");
-			expect(mockRes.status).toHaveBeenCalledWith(200);
-			expect(mockRes.json).toHaveBeenCalledWith("Logout successful.");
+			expect(mockRes.sendStatus).toHaveBeenCalledWith(204);
 		});
 		test("Failure - destroy session error", () => {
 			const destroyMock = vi.fn((callback: DestroyFn) => { callback(new Error("Destroy Error")); });
@@ -39,10 +38,7 @@ describe("Unit tests - Logout handler", () => {
 		});
 		test("No active session", () => {
 			logoutHandler(mockReq as unknown as Request, mockRes as unknown as Response, mockNext);
-			expect(mockRes.status).toHaveBeenCalledWith(403);
-			expect(mockRes.json).toHaveBeenCalledWith({
-				errors: ["Not logged in."],
-			});
+			expect(mockRes.sendStatus).toHaveBeenCalledWith(204);
 		});
 	});
 });
