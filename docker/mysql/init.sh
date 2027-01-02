@@ -1,0 +1,12 @@
+#!/bin/bash
+set -e
+
+mysql -uroot -p"$MYSQL_ROOT_PASSWORD" <<SQL
+CREATE DATABASE IF NOT EXISTS chitter_dev;
+CREATE DATABASE IF NOT EXISTS chitter_test;
+
+GRANT ALL PRIVILEGES ON chitter_dev.* TO '$MYSQL_USER'@'%';
+GRANT ALL PRIVILEGES ON chitter_test.* TO '$MYSQL_USER'@'%';
+
+GRANT CREATE, DROP, ALTER, REFERENCES ON *.* TO '$MYSQL_USER'@'%';
+SQL

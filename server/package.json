@@ -5,9 +5,11 @@
 	"main": "app.ts",
 	"type": "module",
 	"scripts": {
-		"reset:dev": "cross-env NODE_ENV=development dotenv -e ../.env.development -r dotenv-expand/config -- npx prisma migrate reset",
-		"migrate:dev": "cross-env NODE_ENV=development dotenv -e ../.env.development -r dotenv-expand/config -- npx prisma migrate dev --name inititalise",
-		"start:dev": "cross-env NODE_ENV=development dotenv -e ../.env.development -r dotenv-expand/config -- nodemon src/server.ts",
+		"dev:reset": "cross-env NODE_ENV=development dotenv -e ../.env.development -r dotenv-expand/config -- npx prisma migrate reset",
+		"dev:migrate": "cross-env NODE_ENV=development dotenv -e ../.env.development -r dotenv-expand/config -- npx prisma migrate dev --name inititalise",
+		"dev:start": "cross-env NODE_ENV=development dotenv -e ../.env.development -r dotenv-expand/config -- nodemon src/server.ts",
+		
+		
 		"build:prod": "cross-env NODE_ENV=production tsc --project tsconfig.prod.json && npx prisma generate",
 		"migrate:prod": "cross-env NODE_ENV=production dotenv -e ../.env.production -r dotenv-expand/config -- npx prisma migrate deploy",
 		"start:prod": "cross-env NODE_ENV=production dotenv -e ../.env.production -r dotenv-expand/config -- node dist/src/server.js",

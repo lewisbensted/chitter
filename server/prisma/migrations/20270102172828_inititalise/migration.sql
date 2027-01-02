@@ -88,7 +88,7 @@ CREATE TABLE `Message_Status` (
 -- CreateTable
 CREATE TABLE `Conversation` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
-    `latestMessageId` VARCHAR(191) NULL,
+    `latestMessageId` VARCHAR(191) NOT NULL,
     `user1_id` VARCHAR(191) NOT NULL,
     `user1Unread` BOOLEAN NOT NULL DEFAULT false,
     `user2_id` VARCHAR(191) NOT NULL,
@@ -130,7 +130,7 @@ ALTER TABLE `Messages` ADD CONSTRAINT `Messages_recipient_id_fkey` FOREIGN KEY (
 ALTER TABLE `Message_Status` ADD CONSTRAINT `Message_Status_messageId_fkey` FOREIGN KEY (`messageId`) REFERENCES `Messages`(`uuid`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `Conversation` ADD CONSTRAINT `Conversation_latestMessageId_fkey` FOREIGN KEY (`latestMessageId`) REFERENCES `Messages`(`uuid`) ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE `Conversation` ADD CONSTRAINT `Conversation_latestMessageId_fkey` FOREIGN KEY (`latestMessageId`) REFERENCES `Messages`(`uuid`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE `Conversation` ADD CONSTRAINT `Conversation_user1_id_fkey` FOREIGN KEY (`user1_id`) REFERENCES `Users`(`uuid`) ON DELETE CASCADE ON UPDATE CASCADE;

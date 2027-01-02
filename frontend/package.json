@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "dotenv -e ../.env.development -r dotenv-expand/config -- vite",
-		"build": "dotenv -e ../.env.production -r dotenv-expand/config -- vite build"
+		"build": "dotenv -e ../.env.prod -r dotenv-expand/config -- vite build"
 	},
 	"dependencies": {
 		"@emotion/react": "^11.13.3",

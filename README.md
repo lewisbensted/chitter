@@ -15,15 +15,15 @@ A full-stack Twitter-style web application where users can post **cheets** (shor
 ## Requirements
 
 - [Node.js](https://nodejs.org/en)
-- [MySQL](https://www.mysql.com/) (Server)
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
 ## Setup
 
 1. Clone this repo:
 
 ```sh
-  git clone https://github.com/lewisbensted/chitter-challenge.git
-  cd chitter-challenge
+  git clone https://github.com/lewisbensted/chitter.git
+  cd chitter
 ```
 
 &#x1F4DD; Run all commands from the project [root directory](/).
@@ -31,42 +31,32 @@ A full-stack Twitter-style web application where users can post **cheets** (shor
 2. Install dependencies:
 
 ```sh
-  npm run install-all
+  npm run setup
 ```
 
-3. Create a _.env_ file suffixed with the environment you wish to run:
+3. Copy `.env.example` to `.env.development` and set local MySQL passwords. Use URL-encoded characters in `DATABASE_URL` if the password contains reserved URL characters.
 
 ```sh
-  touch .env.<development|test|production>
+  copy .env.example .env.development
 ```
 
-4. Populate the _.env_ file with the following environment variables, assigning required values:
+4. Start the development database and apply its migrations:
 
 ```sh
-  FRONTEND_PORT =       # Defaults to 5173
-  SERVER_PORT =         # Defaults to 3000
-
-  VITE_SERVER_URL = http://localhost:${SERVER_PORT}
-
-  DB_NAME =
-  DB_USER =
-  DB_PASSWORD =
-  DB_PORT =             # Defaults to 3306
-
-  DATABASE_URL = mysql://${DB_USER}:${DB_PASSWORD}@localhost:${DB_PORT}/${DB_NAME}
-
+  npm run dev:db:start
+  npm run dev:migrate
 ```
 
-5. Migrate the relevant database and generate the prisma client :
+5. Start the app:
 
 ```sh
-  npm run migrate:<dev|test|prod>
+  npm run dev:start
 ```
 
 &#9888;&#xFE0F; To destructively reset the database:
 
 ```sh
-  npm run reset:<dev|test>
+  npm run dev:reset
 ```
 
 &#x1F4DD; New migration files are only generated in `development` or `test` environments. Only existing migration files can be deployed to `production`.
